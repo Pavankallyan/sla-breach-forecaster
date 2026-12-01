@@ -87,6 +87,7 @@ sla-breach-forecaster/
 │   ├── evaluate.py          # precision / recall / F1 / false-alarm report
 │   └── plot.py              # matplotlib figures
 ├── data/                    # generated CSVs (latency, forecast, alerts)
+├── tests/                   # pytest unit tests (alerts, evaluate, generate, forecast)
 ├── examples/                # runnable walkthroughs (write to temp dirs)
 │   └── alerting_walkthrough.py  # 14-day, 4-incident end-to-end demo
 └── plots/
@@ -133,7 +134,14 @@ hand-built series, perfect/partial/false-alarm/no-alert cases, confusion
 counts, event detection and delay, and a custom threshold with no breach. The synthetic-data generator
 (`src/generate_latency.py`) is covered too: schema and 5-minute spacing,
 seeded determinism, incident placement away from the edges, quieter
-weekends, and the daily-profile peak and incident-shape ramp.
+weekends, and the daily-profile peak and incident-shape ramp. The
+forecasting module (`src/forecast.py`) is covered too: output schema and
+row count, the p99 envelope as a non-negative constant offset above the
+point forecast, the forecast CSV written to disk, deterministic re-runs,
+unsorted-input handling, the 24h holdout tracking the daily business-hours
+peak, and the CLI entry point. The forecast tests run on a small 4-day
+synthetic series so the Holt-Winters fit takes seconds instead of minutes.
+40 tests in total.
 
 ```bash
 pip install -r requirements.txt   # pytest is included
